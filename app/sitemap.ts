@@ -4,7 +4,7 @@ import { PACKAGES } from "@/lib/packages";
 import { SITE } from "@/lib/site";
 
 // Bump when a page's content changes meaningfully.
-const SITE_UPDATED = "2026-09-25";
+const SITE_UPDATED = "2026-12-03";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, lastModified = SITE_UPDATED) => ({

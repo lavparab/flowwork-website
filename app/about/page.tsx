@@ -19,11 +19,11 @@ export const metadata: Metadata = pageMeta({
 const BELIEFS = [
   {
     title: "Start where it hurts most.",
-    body: "Returned COD parcels, a team buried in chats, customers who never reorder. We fix the most expensive problem first, then build from there.",
+    body: "Shoppers who leave without buying, returned COD parcels, a team buried in chats. We start with the money you are losing today, then build from there.",
   },
   {
     title: "It should pay for itself.",
-    body: "Fewer returned parcels, recovered carts and repeat orders show up in rupees. If automation can’t earn its keep, we’ll tell you on the audit.",
+    body: "Recovered sales, fewer returned parcels and repeat orders show up in rupees, measured against shoppers who got no message. If automation can’t earn its keep, we’ll tell you on the audit.",
   },
   {
     title: "Your number, your voice, your call.",
@@ -56,7 +56,7 @@ export default function AboutPage() {
             Automation that pays for itself. <span className="text-muted">That’s the whole brief.</span>
           </>
         }
-        lede={`${SITE.name} is an AI automation agency based in ${SITE.city}. We turn WhatsApp into a sales and support channel for Indian D2C brands, so orders get confirmed, customers get answers and buyers come back without anyone on your team replying by hand.`}
+        lede={`${SITE.name} is an AI automation agency based in ${SITE.city}. We turn WhatsApp into a sales and support channel for Indian D2C brands, so shoppers who leave come back, orders get confirmed and customers get answers without anyone on your team replying by hand.`}
       >
         <BookButton location="about-hero" />
       </PageHeader>

@@ -12,15 +12,15 @@ import Range from "@/components/Range";
 export const metadata: Metadata = pageMeta({
   title: "How WhatsApp Automation Works for D2C Brands",
   description:
-    "From a free 15-minute audit to live on your own WhatsApp Business number in 7 days to 4 weeks. Written in your brand voice and approved by you before launch.",
+    "From a free 15-minute audit to winning back lost sales on your own WhatsApp Business number in 7 days. Written in your brand voice and approved by you before launch.",
   path: "/how-it-works",
 });
 
 const STEP_DETAIL = [
   [
+    "How many shoppers reach checkout and leave, and what happens to them",
     "Your COD share and how many of those orders come back",
-    "How many chats your team answers, and when",
-    "Where carts, gifting enquiries and repeat orders slip away",
+    "Where questions, gifting enquiries and repeat orders slip away",
   ],
   [
     "Your catalogue, FAQs, delivery and return policies",
@@ -35,7 +35,7 @@ const STEP_DETAIL = [
   [
     "Runs on your own WhatsApp Business number",
     "Customers keep talking to the brand they know",
-    "Your team stops replying by hand",
+    "A weekly report of the sales we brought back",
   ],
 ];
 
@@ -49,6 +49,7 @@ const NEED = [
 
 const FIT = [
   "An Indian D2C brand selling on its own website",
+  "You run ads, and most shoppers leave without buying",
   "Customers already message you on WhatsApp",
   "Cash on delivery is a real share of your orders",
   "Your team spends hours a day on chats",

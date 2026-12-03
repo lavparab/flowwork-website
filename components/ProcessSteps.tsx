@@ -1,7 +1,7 @@
 export const PROCESS = [
   {
     title: "15-minute audit",
-    detail: "We look at your orders, COD share, returns and WhatsApp chats, and tell you which package fits, if any.",
+    detail: "We leave a cart on your store to see what happens, look at your checkout, COD share and chats, and tell you what we would fix first.",
   },
   {
     title: "Map and build",
@@ -13,7 +13,7 @@ export const PROCESS = [
   },
   {
     title: "Live on your number",
-    detail: "Running on your own WhatsApp Business number in 7 days to 4 weeks, depending on the package.",
+    detail: "Running on your own WhatsApp Business number in 7 days for Lost Sales Rescue, and up to 4 weeks for the bigger packages.",
   },
 ];
 

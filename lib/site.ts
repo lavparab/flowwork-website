@@ -12,9 +12,9 @@ export const SITE = {
   serviceArea: "India",
   /** e.g. "Mon–Sat, 10am–7pm IST". Leave empty to hide. */
   hours: "",
-  tagline: "Less time on chats, fewer returned parcels, more repeat orders.",
+  tagline: "More recovered sales, fewer returned parcels, less time on chats.",
   description:
-    "Flowwork turns WhatsApp into a sales and support channel for Indian D2C brands. COD orders confirmed before they ship, customers answered 24x7, carts recovered and buyers brought back, on your own WhatsApp Business number.",
+    "Flowwork turns WhatsApp into a sales and support channel for Indian D2C brands. Shoppers who leave your store are won back, COD orders confirmed before they ship and customers answered 24x7, on your own WhatsApp Business number.",
   /** Full profile URLs. Empty ones are hidden. They also feed the Organization schema. */
   social: {
     linkedin: "",

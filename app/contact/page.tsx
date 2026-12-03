@@ -9,12 +9,12 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Book a Free WhatsApp Automation Audit",
   description:
-    "Book a free 15-minute audit with Flowwork. We look at your COD orders, returns and WhatsApp chats, and tell you which package fits your store, if any.",
+    "Book a free 15-minute audit with Flowwork. We look at where shoppers leave your store, your COD returns and WhatsApp chats, and tell you what we would fix first.",
   path: "/contact",
 });
 
 const AGENDA = [
-  ["5 min", "Your COD share and how many of those orders come back"],
+  ["5 min", "How many shoppers leave at checkout, and your COD returns"],
   ["5 min", "How customers reach you on WhatsApp today"],
   ["5 min", "Which package would pay for itself first, if any"],
 ];
