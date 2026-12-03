@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const DEMO_LABELS: Record<string, string> = {
-  "cod-shield":
-    "Example: a customer confirms a ₹1,499 cash-on-delivery order on WhatsApp and it ships the same day. A second order with no reply and an unreachable number is flagged before dispatch.",
+  "lost-sales-rescue":
+    "Example: 20 minutes after leaving checkout, a shopper gets a WhatsApp message about the linen kurta set in her cart. She asks whether it comes in olive, the cart is updated, she completes the order and it is marked as recovered.",
   "growth-engine":
     "Example: at 2:14 AM a customer asks which night cream suits dry skin, gets a recommendation, adds it to her cart in the chat, and the next day gets a shipping update.",
   "revenue-os":
@@ -253,7 +253,7 @@ export default async function PackagePage({ params }: Props) {
                       </Link>
                     </li>
                   ))}
-                  {pkg.slug === "cod-shield" && (
+                  {pkg.slug === "lost-sales-rescue" && (
                     <li>
                       <Link href="/rto-calculator" className="text-[16px] text-muted underline-offset-4 hover:text-accent hover:underline">
                         RTO calculator: what COD returns cost you

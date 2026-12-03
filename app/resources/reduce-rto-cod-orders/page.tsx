@@ -156,9 +156,10 @@ export default function Page() {
         almost nothing per order and it targets the returns that were never going to be delivered in the first place.
       </p>
       <div className="callout-box">
-        <strong>How Flowwork does this:</strong> <Link href="/packages/cod-shield">COD Shield</Link> confirms every
-        cash-on-delivery order on WhatsApp the moment it’s placed and flags fake and unreachable orders before dispatch.
-        It runs on your own WhatsApp Business number, in your brand voice, and goes live in 7 days.
+        <strong>How Flowwork does this:</strong> COD Shield, included in{" "}
+        <Link href="/packages/lost-sales-rescue">Lost Sales Rescue</Link>, confirms every cash-on-delivery order on
+        WhatsApp the moment it’s placed and flags fake and unreachable orders before dispatch. It runs on your own
+        WhatsApp Business number, in your brand voice, and goes live in 7 days.
       </div>
     </ArticleLayout>
   );

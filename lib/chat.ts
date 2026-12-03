@@ -64,7 +64,7 @@ export const HANDLES: { title: string; blurb: string; pkg: string; convo: Conver
     title: "COD confirmation",
     blurb:
       "Every cash-on-delivery order confirmed on WhatsApp before it ships. Fake and unreachable orders get flagged before dispatch.",
-    pkg: "COD Shield",
+    pkg: "Lost Sales Rescue",
     convo: {
       brand: "Mitti Home",
       initial: "M",
@@ -113,7 +113,7 @@ export const HANDLES: { title: string; blurb: string; pkg: string; convo: Conver
     title: "Abandoned carts",
     blurb:
       "A friendly nudge on WhatsApp, where people actually read messages. Questions get answered right there in the chat.",
-    pkg: "Growth Engine",
+    pkg: "Lost Sales Rescue",
     convo: {
       brand: "Tana Studio",
       initial: "T",
@@ -176,29 +176,24 @@ export const HANDLES: { title: string; blurb: string; pkg: string; convo: Conver
 
 /* ---------- Package page demos ---------- */
 export const PACKAGE_DEMOS: Record<string, { brand: string; initial: string; script: ChatStep[] }> = {
-  "cod-shield": {
-    brand: "Kaapi Co.",
-    initial: "K",
+  "lost-sales-rescue": {
+    brand: "Tana Studio",
+    initial: "T",
     script: [
-      { msg: { kind: "sys", text: "Order placed · 10:42" }, wait: 400 },
+      { msg: { kind: "sys", text: "20 minutes after checkout was left" }, wait: 400 },
       {
-        msg: {
-          kind: "order",
-          id: "#KC-2841",
-          item: "Cold Brew Starter Kit",
-          amount: "₹1,499",
-          payment: "Cash on delivery",
-          address: "Kothrud, Pune 411038",
-          time: "10:42",
-        },
+        msg: { kind: "in", text: "Hi Aisha, you left the Linen Kurta Set (M) in your cart. Still thinking it over?", time: "7:30" },
         typing: 900,
       },
-      { msg: { kind: "replies", options: ["Confirm order", "Change address", "Cancel order"] }, wait: 150 },
-      { press: 0, wait: 1400 },
-      { msg: { kind: "out", text: "Confirm order", time: "10:43" }, wait: 350 },
-      { msg: { kind: "in", text: "Confirmed ✓ Ships today. Pay ₹1,499 at the door.", time: "10:43" }, typing: 800 },
-      { msg: { kind: "sys", text: "Order #KC-2842 · no reply, number unreachable", tone: "note" }, wait: 1500 },
-      { msg: { kind: "sys", text: "Flagged before dispatch · don’t ship", tone: "flag" }, wait: 900 },
+      { msg: { kind: "replies", options: ["Complete order", "I have a question"] }, wait: 150 },
+      { press: 1, wait: 1400 },
+      { msg: { kind: "out", text: "does it come in olive?", time: "7:34" }, wait: 500 },
+      {
+        msg: { kind: "in", text: "It does, and olive in M is in stock. I’ve updated your cart. Checkout takes 20 seconds →", time: "7:34" },
+        typing: 900,
+      },
+      { msg: { kind: "out", text: "done!", time: "7:36" }, wait: 1300 },
+      { msg: { kind: "sys", text: "Order #TS-5521 · ₹2,490 · recovered", tone: "flag" }, wait: 800 },
     ],
   },
   "growth-engine": {

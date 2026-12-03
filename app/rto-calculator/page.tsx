@@ -89,18 +89,19 @@ export default function CalculatorPage() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow">The fix</p>
-            <h2 className="h2 mt-[18px] max-w-[760px]">COD Shield confirms every COD order on WhatsApp before it ships.</h2>
+            <h2 className="h2 mt-[18px] max-w-[760px]">COD Shield comes free with Lost Sales Rescue.</h2>
             <p className="mt-6 max-w-[600px] text-muted">
-              Orders nobody confirms are flagged before dispatch, so you stop paying to ship parcels that come back.
-              Live in 7 days, on your own WhatsApp Business number. Prefer to do it yourself? Read our guide to{" "}
+              Every COD order is confirmed on WhatsApp before it ships, and orders nobody confirms are flagged before
+              dispatch. Lost Sales Rescue also brings back the shoppers who leave your store without buying. Live in 7
+              days, on your own WhatsApp Business number. Prefer to do it yourself? Read our guide to{" "}
               <Link href="/resources/reduce-rto-cod-orders" className="text-accent underline underline-offset-4">
                 reducing RTO on COD orders
               </Link>
               .
             </p>
           </div>
-          <Link href="/packages/cod-shield" className="btn btn-ghost">
-            See COD Shield <span className="arrow">→</span>
+          <Link href="/packages/lost-sales-rescue" className="btn btn-ghost">
+            See Lost Sales Rescue <span className="arrow">→</span>
           </Link>
         </div>
       </section>

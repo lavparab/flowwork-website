@@ -11,12 +11,12 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "WhatsApp Automation Packages for D2C Brands",
   description:
-    "Compare COD Shield, Growth Engine and Revenue OS: WhatsApp automation packages for Indian D2C brands, live in 7 days to 4 weeks. Each builds on the last.",
+    "Compare Lost Sales Rescue, Growth Engine and Revenue OS: WhatsApp packages for Indian D2C brands that win back lost sales, live in 7 days to 4 weeks.",
   path: "/packages",
 });
 
 const PICK = [
-  { pain: "Returned COD parcels are eating your margin.", slug: "cod-shield" },
+  { pain: "Most shoppers leave the store without buying.", slug: "lost-sales-rescue" },
   { pain: "Your team spends hours a day replying on WhatsApp.", slug: "growth-engine" },
   { pain: "You want WhatsApp to become a sales channel of its own.", slug: "revenue-os" },
 ] as const;
@@ -33,7 +33,7 @@ export default function PackagesPage() {
             <span className="block text-muted">Each one builds on the last.</span>
           </>
         }
-        lede="Start with the problem that costs you most today. Growth Engine includes everything in COD Shield, and Revenue OS includes everything in Growth Engine."
+        lede="Most brands start with Lost Sales Rescue, because it brings back sales first. Growth Engine includes everything in Lost Sales Rescue, and Revenue OS includes everything in Growth Engine."
       >
         <BookButton location="packages-hero" />
       </PageHeader>

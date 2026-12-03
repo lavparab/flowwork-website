@@ -1,4 +1,4 @@
-export type PackageSlug = "cod-shield" | "growth-engine" | "revenue-os";
+export type PackageSlug = "lost-sales-rescue" | "growth-engine" | "revenue-os";
 
 export type Feature = { name: string; detail: string };
 
@@ -31,51 +31,71 @@ export type Package = {
 
 export const PACKAGES: Package[] = [
   {
-    slug: "cod-shield",
-    name: "COD Shield",
+    slug: "lost-sales-rescue",
+    name: "Lost Sales Rescue",
     tier: 1,
     liveIn: "7 days",
-    pitch: "Stops losses from fake and unreachable COD orders.",
-    seoTitle: "COD Shield: WhatsApp COD Confirmation to Cut RTO",
-    keyword: "WhatsApp COD order confirmation",
+    pitch: "Brings back the shoppers who leave your store.",
+    seoTitle: "Lost Sales Rescue: WhatsApp Abandoned Cart Recovery",
+    keyword: "WhatsApp abandoned cart recovery",
     seoDescription:
-      "COD Shield confirms every cash-on-delivery order on WhatsApp and flags fake or unreachable orders before dispatch, so you stop paying for RTO. Live in 7 days.",
+      "Lost Sales Rescue follows up shoppers who leave your store on WhatsApp, answers their questions and brings the sale back. COD confirmation included. Live in 7 days.",
     related: ["whatsapp-cod-confirmation", "reduce-rto-cod-orders"],
     summary:
-      "Every cash-on-delivery order is confirmed on WhatsApp the moment it’s placed. Orders nobody confirms are flagged before dispatch, so you stop paying to ship parcels that come back.",
-    bestFor: "returned COD parcels are eating your margin.",
+      "Shoppers who leave your store get a WhatsApp follow up with the product they left, and their questions answered in the chat. Every recovered sale is tracked against shoppers who got no message, so you see exactly what came back. COD Shield is included.",
+    bestFor: "your ads bring shoppers to the store and most of them leave without buying.",
     adds: [
       {
-        name: "Instant COD confirmation",
-        detail: "A WhatsApp message goes out as soon as a cash-on-delivery order is placed, asking the customer to confirm it.",
+        name: "Number capture at the right moment",
+        detail: "Phone number first at checkout, plus a WhatsApp opt-in for price drops, restocks or a first order offer.",
       },
       {
-        name: "Pre-dispatch flagging",
-        detail: "Fake and unreachable orders are flagged for your team before they’re packed and shipped.",
+        name: "Cart and checkout follow up",
+        detail: "Up to 3 messages over a day, with the product they left. A discount only comes last, and only if you want one.",
       },
       {
-        name: "Written in your brand voice",
-        detail: "Every message sounds like your brand, and you approve all of it before it goes live.",
+        name: "Browse follow up",
+        detail: "Shoppers you already know who viewed a product and left get one friendly nudge about it.",
+      },
+      {
+        name: "Answers before they buy",
+        detail: "Your 30 most common pre-purchase questions answered right in the chat, in your brand voice.",
+      },
+      {
+        name: "Proof in rupees",
+        detail: "A unique link in every message, a group of shoppers who get no message, and a weekly report of recovered sales.",
+      },
+      {
+        name: "COD Shield included",
+        detail: "Every COD order confirmed on WhatsApp before it ships, unconfirmed orders flagged, and a nudge to pay online.",
+      },
+      {
+        name: "Week 1 win-back campaign",
+        detail: "One campaign to past buyers who opted in, so sales start coming in while the follow ups build up.",
       },
     ],
     phases: [
-      { when: "Day 1", title: "Audit and setup", detail: "We look at your COD orders and returns, and connect your store and WhatsApp Business number." },
-      { when: "Days 2–4", title: "Build", detail: "Confirmation and flagging flows, written in your brand voice." },
-      { when: "Days 5–6", title: "You approve", detail: "You read every message and sign it off. Nothing goes live before that." },
-      { when: "Day 7", title: "Live", detail: "Every new COD order is confirmed on WhatsApp before it ships." },
+      { when: "Day 1", title: "Kickoff", detail: "One hour. We connect your store and WhatsApp Business number, and learn your products, questions and tone." },
+      { when: "Days 2 to 4", title: "Build", detail: "Capture, follow ups, answers, COD confirmation and tracking, written in your brand voice." },
+      { when: "Days 5 to 6", title: "You approve", detail: "You read every message and sign it off. Nothing goes live before that." },
+      { when: "Day 7", title: "Live", detail: "Shoppers who leave start coming back, and your first weekly report follows." },
     ],
     faqs: [
       {
-        q: "What does “flagged” mean?",
-        a: "An order that nobody confirms, or where the customer can’t be reached, is marked for your team before dispatch. You decide whether it ships.",
+        q: "How do you get the shopper’s number?",
+        a: "Only with their consent: at checkout, or when they opt in to WhatsApp updates on your store. We never buy data or trace anonymous visitors.",
       },
       {
-        q: "Does it cover prepaid orders?",
-        a: "COD Shield is built for cash-on-delivery orders, because that’s where fake and unreachable orders come from. Growth Engine adds order updates and customer support on top.",
+        q: "How do we know the sales came from WhatsApp?",
+        a: "Every message has its own link, and 1 in 10 shoppers who leave gets no message at all. You see the difference between the two groups in your own Shopify data.",
       },
       {
-        q: "Do we need a new WhatsApp number?",
-        a: "No. It runs on your own WhatsApp Business number.",
+        q: "Is COD confirmation still included?",
+        a: "Yes. COD Shield comes with it: every COD order is confirmed on WhatsApp before it ships, and orders nobody confirms are flagged for your team.",
+      },
+      {
+        q: "What is the guarantee?",
+        a: "If the sales we bring back are less than 3 times our monthly fee within 60 days, we refund your setup fee and keep working for free until they are.",
       },
     ],
   },
@@ -89,29 +109,28 @@ export const PACKAGES: Package[] = [
     seoTitle: "Growth Engine: WhatsApp Assistant for D2C Stores",
     keyword: "WhatsApp assistant for D2C stores",
     seoDescription:
-      "24x7 answers, catalogue sharing, order updates, cart recovery, gifting leads and COD confirmation on WhatsApp for Indian D2C brands. Live in 2 weeks.",
+      "24x7 answers, catalogue sharing, order updates and gifting leads on WhatsApp for Indian D2C brands, plus cart recovery and COD confirmation. Live in 2 weeks.",
     summary:
-      "Everything in COD Shield, plus an assistant that answers questions 24x7, shares your catalogue, sends order updates, recovers abandoned carts, captures gifting enquiries and runs your Diwali campaign.",
+      "Everything in Lost Sales Rescue, plus an assistant that answers questions 24x7, shares your catalogue, sends order updates, captures gifting enquiries and runs your Diwali campaign.",
     bestFor: "your team spends hours a day replying on WhatsApp.",
-    buildsOn: "cod-shield",
+    buildsOn: "lost-sales-rescue",
     adds: [
       { name: "24x7 answers", detail: "Delivery, COD, sizing, ingredients, “which one should I buy”. Answered in seconds, at any hour." },
       { name: "Catalogue in chat", detail: "Customers browse products and add to cart without leaving WhatsApp." },
       { name: "Order and shipping updates", detail: "Customers always know where their order is, so “where is my order?” stops landing on your team." },
-      { name: "Abandoned cart recovery", detail: "A friendly nudge on WhatsApp, with questions answered right in the chat." },
       { name: "Gifting enquiry capture", detail: "Corporate and bulk enquiries are qualified on quantity, budget, date and city, then handed to your team ready to quote." },
       { name: "Your Diwali campaign", detail: "Written in your voice, approved by you, and scheduled before the festive rush." },
     ],
     phases: [
       { when: "Days 1–2", title: "Map", detail: "Your FAQs, catalogue, policies and tone of voice." },
-      { when: "Days 3–9", title: "Build", detail: "COD confirmation, answers, catalogue, order updates, cart recovery, gifting capture and your Diwali campaign." },
+      { when: "Days 3–9", title: "Build", detail: "Everything in Lost Sales Rescue, plus answers, catalogue, order updates, gifting capture and your Diwali campaign." },
       { when: "Days 10–13", title: "You approve", detail: "You review every flow and message before a customer sees it." },
       { when: "Day 14", title: "Live", detail: "Your WhatsApp answers, sells and follows up on its own." },
     ],
     faqs: [
       {
-        q: "Is COD Shield included?",
-        a: "Yes. Growth Engine includes everything in COD Shield, so COD confirmation and pre-dispatch flagging come with it.",
+        q: "Is Lost Sales Rescue included?",
+        a: "Yes. Growth Engine includes everything in Lost Sales Rescue, so cart recovery, COD confirmation and the weekly recovered sales report come with it.",
       },
       {
         q: "What’s in the Diwali campaign?",
@@ -153,7 +172,7 @@ export const PACKAGES: Package[] = [
     faqs: [
       {
         q: "Does Revenue OS include the other packages?",
-        a: "Yes. It includes everything in Growth Engine, which includes everything in COD Shield.",
+        a: "Yes. It includes everything in Growth Engine, which includes everything in Lost Sales Rescue.",
       },
       {
         q: "What’s in the monthly dashboard?",
@@ -179,10 +198,22 @@ export function includedGroups(pkg: Package) {
 /** Comparison rows for the packages page. */
 export const COMPARISON: { group: string; rows: { name: string; tier: 1 | 2 | 3 }[] }[] = [
   {
+    group: "Win back lost sales",
+    rows: [
+      { name: "WhatsApp number capture at checkout and by opt-in", tier: 1 },
+      { name: "Cart and checkout follow up", tier: 1 },
+      { name: "Browse follow up", tier: 1 },
+      { name: "Answers to pre-purchase questions", tier: 1 },
+      { name: "Recovered sales report, measured against a holdout group", tier: 1 },
+      { name: "Week 1 win-back campaign", tier: 1 },
+    ],
+  },
+  {
     group: "Protect every COD order",
     rows: [
       { name: "Instant COD confirmation on WhatsApp", tier: 1 },
       { name: "Pre-dispatch flagging of fake and unreachable orders", tier: 1 },
+      { name: "Nudge to pay online instead of COD", tier: 1 },
     ],
   },
   {
@@ -191,7 +222,6 @@ export const COMPARISON: { group: string; rows: { name: string; tier: 1 | 2 | 3 
       { name: "Answers to customer questions, 24x7", tier: 2 },
       { name: "Catalogue sharing in chat", tier: 2 },
       { name: "Order and shipping updates", tier: 2 },
-      { name: "Abandoned cart recovery", tier: 2 },
       { name: "Corporate and bulk gifting enquiries", tier: 2 },
       { name: "Diwali campaign", tier: 2 },
     ],

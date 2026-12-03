@@ -158,9 +158,10 @@ export default function Page() {
         own.
       </p>
       <div className="callout-box">
-        <strong>How Flowwork does this:</strong> <Link href="/packages/cod-shield">COD Shield</Link> sets up exactly
-        this flow on your own WhatsApp Business number, written in your brand voice and approved by you before it goes
-        live. It’s live in 7 days. Curious what returns are costing you now? Try the{" "}
+        <strong>How Flowwork does this:</strong> COD Shield, included in{" "}
+        <Link href="/packages/lost-sales-rescue">Lost Sales Rescue</Link>, sets up exactly this flow on your own
+        WhatsApp Business number, written in your brand voice and approved by you before it goes live. It’s live in 7
+        days. Curious what returns are costing you now? Try the{" "}
         <Link href="/rto-calculator">RTO calculator</Link>.
       </div>
     </ArticleLayout>
