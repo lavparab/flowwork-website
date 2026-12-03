@@ -25,53 +25,36 @@ export type Conversation = {
   msgs: ChatMsg[];
 };
 
-/* ---------- Home hero: a COD order confirmed, then a 2 AM question ---------- */
-export const HERO_BRAND = { brand: "Kaapi Co.", initial: "K" };
+/* ---------- Home hero: a shopper leaves checkout and is won back ---------- */
+export const HERO_BRAND = { brand: "Dew & Dune", initial: "D" };
 
 export const HERO_SCRIPT: ChatStep[] = [
-  { msg: { kind: "sys", text: "Today" }, wait: 400 },
+  { msg: { kind: "sys", text: "15 minutes after checkout was left" }, wait: 400 },
   {
     msg: {
       kind: "in",
-      text: "Hi Priya, thanks for ordering from Kaapi Co.! Please confirm your cash-on-delivery order so we can ship it today.",
-      time: "10:42",
+      text: "Hi Priya, your Vitamin C Serum is still in your cart. Any questions before you order?",
+      time: "6:12",
     },
     typing: 900,
+    callout: "nudge",
   },
-  {
-    msg: {
-      kind: "order",
-      id: "#KC-2841",
-      item: "Cold Brew Starter Kit",
-      amount: "₹1,499",
-      payment: "Cash on delivery",
-      address: "Kothrud, Pune 411038",
-      time: "10:42",
-    },
-    typing: 700,
-    callout: "confirm",
-  },
-  { msg: { kind: "replies", options: ["Confirm order", "Change address", "Cancel order"] }, wait: 150 },
-  { press: 0, wait: 1500 },
-  { msg: { kind: "out", text: "Confirm order", time: "10:43" }, wait: 350 },
+  { msg: { kind: "replies", options: ["Complete order", "I have a question"] }, wait: 150 },
+  { press: 1, wait: 1500 },
+  { msg: { kind: "out", text: "is it ok for oily skin?", time: "6:14" }, wait: 500 },
   {
     msg: {
       kind: "in",
-      text: "Confirmed ✓ Your kit ships today. Pay ₹1,499 at the door. Tracking link on its way.",
-      time: "10:43",
+      text: "Yes. It’s water based, so it won’t feel greasy. Your cart is ready: pay online and save ₹40 →",
+      time: "6:14",
     },
-    typing: 900,
-    callout: "flag",
+    typing: 1000,
   },
-  { msg: { kind: "sys", text: "2:14 AM" }, wait: 1600 },
-  { msg: { kind: "out", text: "hey is the concentrate sugar free?", time: "2:14" }, wait: 700 },
+  { msg: { kind: "out", text: "done, ordered!", time: "6:16" }, wait: 1300 },
   {
-    msg: {
-      kind: "in",
-      text: "Yes, zero added sugar. Just coffee and water. Want the 1L refill pack (₹649) added to your next order?",
-      time: "2:14",
-    },
-    typing: 1100,
+    msg: { kind: "sys", text: "Order #DD-3307 · ₹649 · recovered", tone: "flag" },
+    wait: 700,
+    callout: "won",
   },
 ];
 
@@ -268,19 +251,23 @@ export const PACKAGE_DEMOS: Record<string, { brand: string; initial: string; scr
 /* ---------- FAQ snippets on the home page ---------- */
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
+    q: "How do you get the shopper’s number?",
+    a: "Only with their consent: at checkout, or when they opt in to WhatsApp updates on your store. We never buy data or trace anonymous visitors.",
+  },
+  {
+    q: "How do we know the sales came from WhatsApp?",
+    a: "Every message has its own link, and 1 in 10 shoppers who leave gets no message at all. You see the difference between the two groups in your own Shopify data.",
+  },
+  {
+    q: "Won’t discounts eat our margin?",
+    a: "The first messages carry no discount. If you want one, it comes last, only above a cart value you choose, and it expires in 24 hours.",
+  },
+  {
     q: "Do we need a new WhatsApp number?",
     a: "No. It all runs on your own WhatsApp Business number. Customers keep messaging the brand they already know.",
   },
   {
     q: "Will it sound like a bot?",
     a: "It’s written in your brand voice, and you approve every message before anything goes live.",
-  },
-  {
-    q: "How fast can we launch?",
-    a: "COD Shield in 7 days. Growth Engine in 2 weeks. Revenue OS in 3–4 weeks.",
-  },
-  {
-    q: "Does my team still reply manually?",
-    a: "That’s the part we take off your plate. Less time on chats, fewer returned parcels, more repeat orders.",
   },
 ];

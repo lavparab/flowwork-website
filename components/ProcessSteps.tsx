@@ -17,10 +17,10 @@ export const PROCESS = [
   },
 ];
 
-export default function ProcessSteps() {
+export default function ProcessSteps({ steps = PROCESS }: { steps?: { title: string; detail: string }[] }) {
   return (
     <ol className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-      {PROCESS.map((s, i) => (
+      {steps.map((s, i) => (
         <li key={s.title} className="flex flex-col bg-canvas p-7">
           <span className="grid h-9 w-9 place-items-center rounded-full border border-line text-[13px] text-accent tabular-nums">
             0{i + 1}

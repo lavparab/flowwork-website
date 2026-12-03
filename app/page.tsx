@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FaqThread from "@/components/chat/FaqThread";
-import HandlesTabs from "@/components/chat/HandlesTabs";
 import PhoneDemo from "@/components/chat/PhoneDemo";
 import CtaSection from "@/components/CtaSection";
 import JsonLd from "@/components/JsonLd";
@@ -10,6 +9,7 @@ import PackageCards from "@/components/PackageCards";
 import ProcessSteps from "@/components/ProcessSteps";
 import RtoCalculator from "@/components/RtoCalculator";
 import Testimonials from "@/components/Testimonials";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { ARTICLES } from "@/lib/articles";
 import { HERO_BRAND, HERO_SCRIPT, HOME_FAQ } from "@/lib/chat";
 import { PACKAGES } from "@/lib/packages";
@@ -17,12 +17,58 @@ import { ORG_ID, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "WhatsApp Automation for Indian D2C Brands · Flowwork",
+  title: "WhatsApp Cart Recovery for Indian D2C Brands · Flowwork",
   absoluteTitle: true,
   description:
-    "Flowwork turns WhatsApp into a sales and support channel for Indian D2C brands: COD order confirmation, 24x7 answers, cart recovery and reorder reminders.",
+    "Lost Sales Rescue brings back the shoppers who leave your store, on WhatsApp. Live in 7 days. 3x our fee in recovered sales within 60 days, or your setup fee back.",
   path: "/",
 });
+
+const TEARDOWN_TEXT = "Hi Flowwork, I'd like a free cart teardown. My store is: ";
+
+const RESCUE = [
+  {
+    title: "Capture",
+    detail:
+      "We get the shopper’s WhatsApp number at the moment they show interest: phone number first at checkout, plus a WhatsApp opt-in for price drops, restocks or a first order offer.",
+  },
+  {
+    title: "Follow up",
+    detail:
+      "Shoppers who leave get up to 3 messages over a day, with the product they left. Their questions get answered right in the chat. A discount only comes last, and only if you want one.",
+  },
+  {
+    title: "Prove",
+    detail:
+      "Every message carries its own link, and 1 in 10 shoppers who leave gets no message at all. The difference between the two groups is the money we brought back.",
+  },
+];
+
+const INCLUDED = [
+  "COD Shield: every COD order confirmed before it ships, with a nudge to pay online",
+  "A win-back campaign to your past buyers in week 1",
+  "Answers to your 30 most common pre-purchase questions",
+  "Your next festival campaign, written and scheduled",
+];
+
+const HOME_STEPS = [
+  {
+    title: "Free cart teardown",
+    detail: "We leave a cart on your store and send you a short video of what happened next, and what we would have sent.",
+  },
+  {
+    title: "One-hour kickoff",
+    detail: "We connect your store and WhatsApp Business number, and learn your products, questions and tone.",
+  },
+  {
+    title: "You approve",
+    detail: "You read every message before a shopper does. Nothing goes live without your sign-off.",
+  },
+  {
+    title: "Live in 7 days",
+    detail: "Shoppers who leave start coming back, and you see every recovered sale in a weekly report.",
+  },
+];
 
 export default function Home() {
   return (
@@ -45,7 +91,7 @@ export default function Home() {
             addressCountry: "IN",
           },
           areaServed: { "@type": "Country", name: SITE.serviceArea },
-          knowsAbout: ["WhatsApp automation", "COD order confirmation", "RTO reduction", "Abandoned cart recovery"],
+          knowsAbout: ["WhatsApp automation", "Abandoned cart recovery", "COD order confirmation", "RTO reduction"],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "WhatsApp automation packages",
@@ -67,31 +113,31 @@ export default function Home() {
         <div className="wrap grid items-center gap-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
           <div>
             <h1>
-              <span className="kicker">WhatsApp automation for Indian D2C brands</span>{" "}
-              {/* Capped at 60px so "Nobody typed a word." stays on one line beside the phone. */}
+              <span className="kicker">WhatsApp cart recovery for Indian D2C brands</span>{" "}
               <span className="display mt-7 block !text-[clamp(42px,4.5vw,60px)]">
-                Orders confirmed.{" "}
+                Most shoppers leave.{" "}
                 <br />
-                Questions answered.{" "}
+                We win them back{" "}
                 <br />
-                <span className="hl">Nobody typed a&nbsp;word.</span>
+                <span className="hl">on WhatsApp.</span>
               </span>
             </h1>
             <p className="lede mt-7 max-w-[540px]">
-              Flowwork turns your WhatsApp Business number into a sales and support channel that runs itself. COD
-              orders confirmed before they ship, customers answered at 2 AM, carts recovered, buyers brought back.
+              Most people your ads send to your store leave without buying. Lost Sales Rescue follows them up on
+              WhatsApp, answers their questions in the chat and brings the sale back. Live in 7 days, on your own
+              WhatsApp Business number.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <BookButton location="hero" />
-              <Link href="/packages" className="btn btn-ghost">
-                See packages
-              </Link>
+              <WhatsAppLink location="hero-teardown" text={TEARDOWN_TEXT} className="btn btn-lime">
+                Get a free cart teardown <span className="arrow">→</span>
+              </WhatsAppLink>
+              <BookButton location="hero" className="btn btn-ghost" />
             </div>
             <dl className="mt-14 grid max-w-[560px] grid-cols-1 border-t border-line xs:grid-cols-3">
               {[
-                ["7 days", "to go live with COD Shield"],
-                ["24x7", "replies, in your brand voice"],
-                ["0", "messages go live without your approval"],
+                ["7 days", "to go live"],
+                ["1 hour", "of your team’s time"],
+                ["3x", "our fee in recovered sales, or your setup fee back"],
               ].map(([k, v], i) => (
                 <div key={k} className={`pt-[18px] pr-[18px] ${i ? "xs:border-l xs:border-line xs:pl-[18px]" : ""}`}>
                   <dt className="text-[28px] font-bold tracking-[-0.04em]">{k}</dt>
@@ -106,24 +152,88 @@ export default function Home() {
               brand={HERO_BRAND.brand}
               initial={HERO_BRAND.initial}
               script={HERO_SCRIPT}
-              label="Example: a customer gets a WhatsApp message asking her to confirm a ₹1,499 cash-on-delivery order, taps Confirm, and gets a reply that it ships today. Later, at 2:14 AM, she asks whether the coffee concentrate is sugar free and gets an answer straight away."
-              caption="Example brand · runs without anyone on your team"
+              label="Example: 15 minutes after leaving checkout, a shopper gets a WhatsApp message that her Vitamin C Serum is still in her cart. She asks whether it suits oily skin, gets an answer straight away, pays online and the order is marked as recovered on WhatsApp."
+              caption="Example brand · every recovered sale is tracked"
               className="mx-auto xl:mx-0"
               callouts={[
-                { id: "confirm", title: "Seconds after checkout", text: "Confirmation lands on the customer’s WhatsApp", top: 318 },
-                { id: "flag", title: "No reply?", text: "The order is flagged before dispatch", top: 486 },
+                { id: "nudge", title: "15 minutes after they leave", text: "A WhatsApp nudge with the product they left", top: 225 },
+                { id: "won", title: "Question answered", text: "The sale comes back, and it shows in your report", top: 585 },
               ]}
             />
           </div>
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- what it handles */}
+      {/* ---------------------------------------------------------------- how the rescue works */}
       <section className="section">
         <div className="wrap">
-          <p className="eyebrow">What it handles</p>
-          <h2 className="h2 mt-[18px] mb-14 max-w-[820px] md:mb-16">Five conversations your team never types again.</h2>
-          <HandlesTabs />
+          <div className="mb-14 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
+            <div>
+              <p className="eyebrow">Lost Sales Rescue</p>
+              <h2 className="h2 mt-[18px] max-w-[820px]">Three parts, one job: win back the sale.</h2>
+            </div>
+            <p className="max-w-[380px] text-[16px] text-muted">
+              We message only shoppers who gave their number and agreed to hear from you on WhatsApp.
+            </p>
+          </div>
+          <ol className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:grid-cols-3">
+            {RESCUE.map((s, i) => (
+              <li key={s.title} className="flex flex-col bg-canvas p-7 sm:p-8">
+                <span className="grid h-9 w-9 place-items-center rounded-full border border-line text-[13px] text-accent tabular-nums">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.03em] sm:mt-10">{s.title}</h3>
+                <p className="mt-2 text-[15.5px] text-muted">{s.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="card mt-4 p-7 sm:p-8">
+            <h3 className="text-[19px] font-semibold tracking-[-0.02em]">Included at no extra cost</h3>
+            <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+              {INCLUDED.map((x) => (
+                <li key={x} className="bullet-lime flex gap-2.5 border-b border-line py-[11px] text-[15px]">
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- guarantee */}
+      <section className="section">
+        <div className="wrap grid items-stretch gap-4 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="card flex flex-col p-7 sm:p-10">
+            <p className="eyebrow">Our guarantee</p>
+            <h2 className="h2 mt-[18px]">3x our fee in 60 days, or your setup fee back.</h2>
+            <p className="lede mt-6 max-w-[620px]">
+              If the sales we bring back are less than 3 times our monthly fee within 60 days, we refund your setup fee
+              and keep working for free until they are.
+            </p>
+            <p className="mt-5 max-w-[620px] text-[15px] text-dim">
+              Measured in your own Shopify data, against the shoppers who got no message. It holds as long as the
+              checkout changes stay live and messages are approved within 48 hours.
+            </p>
+          </div>
+          <div className="flex flex-col rounded-[28px] border border-lime bg-lime p-7 text-ink sm:p-10">
+            <span className="self-start rounded-full bg-ink px-3 py-1 text-[12px] font-semibold text-lime">
+              Limited places
+            </span>
+            <h3 className="mt-8 text-[30px] leading-[1.05] font-bold tracking-[-0.04em]">We onboard 5 brands per month</h3>
+            <p className="mt-4 text-[16px] text-[#2d3a1c]">
+              That way every brand gets our full attention. For the first 60 days, our fee is a share of the sales we
+              bring back, and with your permission we write up your results as a case study.
+            </p>
+            <div className="mt-auto pt-8">
+              <WhatsAppLink
+                location="home-places"
+                text="Hi Flowwork, I'd like one of this month's places. My store is: "
+                className="btn btn-ink"
+              >
+                Ask for a place <span className="arrow">→</span>
+              </WhatsAppLink>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -131,15 +241,15 @@ export default function Home() {
       <section className="section">
         <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_minmax(0,480px)] lg:gap-20">
           <div>
-            <p className="eyebrow">RTO calculator</p>
-            <h2 className="h2 mt-[18px]">What are returned COD parcels costing you?</h2>
+            <p className="eyebrow">Included: COD Shield</p>
+            <h2 className="h2 mt-[18px]">Returned COD parcels are covered too.</h2>
             <p className="lede mt-6 max-w-[520px]">
               A fake or unreachable COD order costs you shipping both ways, packaging and a sale that never happens.
-              It shows up as a shipping cost, not a lost sale, which is why nobody owns it.
+              Every Lost Sales Rescue includes COD Shield, at no extra cost.
             </p>
             <p className="mt-5 max-w-[520px] text-muted">
-              Move the sliders to your numbers. COD Shield confirms every one of those orders on WhatsApp before it
-              ships.
+              Move the sliders to your numbers. Each COD order gets confirmed on WhatsApp before it ships, and the
+              shopper gets a nudge to pay online instead.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <BookButton location="home-calculator">
@@ -159,15 +269,15 @@ export default function Home() {
         <div className="wrap">
           <div className="mb-14 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
             <div>
-              <p className="eyebrow">Packages</p>
-              <h2 className="h2 mt-[18px]">Start where it hurts most.</h2>
+              <p className="eyebrow">After the first 60 days</p>
+              <h2 className="h2 mt-[18px]">Keep growing on WhatsApp.</h2>
             </div>
             <p className="max-w-[380px] text-[16px] text-muted">
-              Each package builds on the one before. All of them run on your own WhatsApp Business number, are written
-              in your brand voice, and go live only after you approve them.
+              Once shoppers are coming back, most brands add 24x7 answers, order updates and reorders. All of it runs
+              on your own number and goes live only after you approve it.
             </p>
           </div>
-          <PackageCards />
+          <PackageCards only={["growth-engine", "revenue-os"]} />
           <p className="mt-8 text-center">
             <Link href="/packages" className="link-arrow">
               Compare everything side by side <span aria-hidden>→</span>
@@ -182,13 +292,13 @@ export default function Home() {
           <div className="mb-14 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow">How it works</p>
-              <h2 className="h2 mt-[18px] max-w-[720px]">From a 15-minute call to live on WhatsApp.</h2>
+              <h2 className="h2 mt-[18px] max-w-[720px]">From a free teardown to live in 7 days.</h2>
             </div>
             <Link href="/how-it-works" className="link-arrow self-start lg:self-auto">
               The full process <span aria-hidden>→</span>
             </Link>
           </div>
-          <ProcessSteps />
+          <ProcessSteps steps={HOME_STEPS} />
         </div>
       </section>
 
@@ -235,7 +345,14 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaSection />
+      <CtaSection
+        title={
+          <>
+            Your ads already brought the shoppers. <em className="hl not-italic">Let’s bring them back.</em>
+          </>
+        }
+        note="Free cart teardown: we leave a cart on your store and show you what happened next."
+      />
     </>
   );
 }

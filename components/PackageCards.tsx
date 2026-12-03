@@ -1,13 +1,21 @@
 import Link from "next/link";
-import { getPackage, PACKAGES } from "@/lib/packages";
+import { getPackage, PACKAGES, type PackageSlug } from "@/lib/packages";
 import Range from "./Range";
 
 /** The three packages side by side, each listing only what it adds to the one before. */
-export default function PackageCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+export default function PackageCards({
+  headingLevel = "h3",
+  only,
+}: {
+  headingLevel?: "h2" | "h3";
+  /** Show just these packages (default: all three). */
+  only?: PackageSlug[];
+}) {
   const H = headingLevel;
+  const list = only ? PACKAGES.filter((p) => only.includes(p.slug)) : PACKAGES;
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
-      {PACKAGES.map((p) => {
+    <div className={`grid gap-4 ${list.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+      {list.map((p) => {
         const base = p.buildsOn ? getPackage(p.buildsOn) : undefined;
         const pop = p.popular;
         return (
