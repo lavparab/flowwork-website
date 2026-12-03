@@ -63,7 +63,7 @@ export default function PackagesPage() {
                     <th
                       key={p.slug}
                       scope="col"
-                      className={`w-[19%] px-1.5 pb-5 text-center align-bottom sm:w-auto sm:px-3 sm:text-left ${p.popular ? "bg-accent/[0.06]" : ""}`}
+                      className={`w-[19%] px-1.5 pb-5 text-center align-bottom sm:w-auto sm:px-3 sm:text-left ${p.startHere ? "bg-accent/[0.06]" : ""}`}
                     >
                       <Link href={`/packages/${p.slug}`} className="block hover:text-accent">
                         <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] sm:text-[18px] sm:tracking-[-0.03em]">
@@ -91,7 +91,7 @@ export default function PackagesPage() {
                         {r.name}
                       </th>
                       {PACKAGES.map((p) => (
-                        <td key={p.slug} className={`px-1.5 py-4 text-center sm:px-3 sm:text-left ${p.popular ? "bg-accent/[0.06]" : ""}`}>
+                        <td key={p.slug} className={`px-1.5 py-4 text-center sm:px-3 sm:text-left ${p.startHere ? "bg-accent/[0.06]" : ""}`}>
                           {p.tier >= r.tier ? (
                             <svg viewBox="0 0 20 20" className="inline-block h-5 w-5 align-middle text-accent" role="img" aria-label="Included">
                               <circle cx="10" cy="10" r="10" fill="currentColor" />

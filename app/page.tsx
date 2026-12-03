@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMeta({
   title: "WhatsApp Cart Recovery for Indian D2C Brands · Flowwork",
   absoluteTitle: true,
   description:
-    "Lost Sales Rescue brings back the shoppers who leave your store, on WhatsApp. Live in 7 days. 3x our fee in recovered sales within 60 days, or your setup fee back.",
+    "Lost Sales Rescue brings back the shoppers who leave your store, on WhatsApp. Live in 7 days. 3x our fee in recovered sales within 60 days, or you pay nothing.",
   path: "/",
 });
 
@@ -137,7 +137,7 @@ export default function Home() {
               {[
                 ["7 days", "to go live"],
                 ["1 hour", "of your team’s time"],
-                ["3x", "our fee in recovered sales, or your setup fee back"],
+                ["3x", "our fee in recovered sales, or you pay nothing"],
               ].map(([k, v], i) => (
                 <div key={k} className={`pt-[18px] pr-[18px] ${i ? "xs:border-l xs:border-line xs:pl-[18px]" : ""}`}>
                   <dt className="text-[28px] font-bold tracking-[-0.04em]">{k}</dt>
@@ -197,6 +197,11 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <p className="mt-8 text-center">
+            <Link href="/lost-sales-calculator" className="link-arrow">
+              Work out what your checkout loses each month <span aria-hidden>→</span>
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -205,10 +210,10 @@ export default function Home() {
         <div className="wrap grid items-stretch gap-4 lg:grid-cols-[1.2fr_.8fr]">
           <div className="card flex flex-col p-7 sm:p-10">
             <p className="eyebrow">Our guarantee</p>
-            <h2 className="h2 mt-[18px]">3x our fee in 60 days, or your setup fee back.</h2>
+            <h2 className="h2 mt-[18px]">3x our fee in 60 days, or you pay nothing.</h2>
             <p className="lede mt-6 max-w-[620px]">
-              If the sales we bring back are less than 3 times our monthly fee within 60 days, we refund your setup fee
-              and keep working for free until they are.
+              For the first 60 days, our fee is a share of the sales we bring back. If those sales come to less than 3
+              times our fee, you pay nothing for those 60 days.
             </p>
             <p className="mt-5 max-w-[620px] text-[15px] text-dim">
               Measured in your own Shopify data, against the shoppers who got no message. It holds as long as the
@@ -221,8 +226,8 @@ export default function Home() {
             </span>
             <h3 className="mt-8 text-[30px] leading-[1.05] font-bold tracking-[-0.04em]">We onboard 5 brands per month</h3>
             <p className="mt-4 text-[16px] text-[#2d3a1c]">
-              That way every brand gets our full attention. For the first 60 days, our fee is a share of the sales we
-              bring back, and with your permission we write up your results as a case study.
+              That way every brand gets our full attention, and with your permission we write up your results as a case
+              study.
             </p>
             <div className="mt-auto pt-8">
               <WhatsAppLink

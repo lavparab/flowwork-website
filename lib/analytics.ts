@@ -16,7 +16,7 @@ declare global {
  * - generate_lead         a Cal.com booking was completed (GA4 recommended lead event)
  * - whatsapp_click        a WhatsApp link was clicked ({ location })
  * - contact_form_submit   the contact form was sent to WhatsApp
- * - calculator_used       the RTO calculator was changed for the first time on a page
+ * - calculator_used       a calculator (RTO or lost sales) was changed for the first time on a page
  * - calculator_link_copied
  */
 export function track(event: string, params?: Params) {

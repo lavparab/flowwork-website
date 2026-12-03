@@ -17,7 +17,7 @@ export default function PackageCards({
     <div className={`grid gap-4 ${list.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
       {list.map((p) => {
         const base = p.buildsOn ? getPackage(p.buildsOn) : undefined;
-        const pop = p.popular;
+        const pop = p.startHere;
         return (
           <article
             key={p.slug}
@@ -27,7 +27,7 @@ export default function PackageCards({
           >
             {pop && (
               <span className="absolute top-7 right-7 rounded-full bg-ink px-3 py-1 text-[12px] font-semibold text-lime sm:top-8 sm:right-8">
-                Most popular
+                Start here
               </span>
             )}
             <H className="text-[26px] font-bold tracking-[-0.035em]">{p.name}</H>

@@ -7,7 +7,8 @@ export type Package = {
   name: string;
   tier: 1 | 2 | 3;
   liveIn: string;
-  popular?: boolean;
+  /** Highlighted as the place to start (lime card, "Start here" badge). */
+  startHere?: boolean;
   /** One line under the name. */
   pitch: string;
   /** <title> text (the " · Flowwork" suffix is added) and meta description. */
@@ -35,6 +36,7 @@ export const PACKAGES: Package[] = [
     name: "Lost Sales Rescue",
     tier: 1,
     liveIn: "7 days",
+    startHere: true,
     pitch: "Brings back the shoppers who leave your store.",
     seoTitle: "Lost Sales Rescue: WhatsApp Abandoned Cart Recovery",
     keyword: "WhatsApp abandoned cart recovery",
@@ -95,7 +97,7 @@ export const PACKAGES: Package[] = [
       },
       {
         q: "What is the guarantee?",
-        a: "If the sales we bring back are less than 3 times our monthly fee within 60 days, we refund your setup fee and keep working for free until they are.",
+        a: "For the first 60 days, our fee is a share of the sales we bring back. If those sales come to less than 3 times our fee, you pay nothing for those 60 days.",
       },
     ],
   },
@@ -104,7 +106,6 @@ export const PACKAGES: Package[] = [
     name: "Growth Engine",
     tier: 2,
     liveIn: "2 weeks",
-    popular: true,
     pitch: "A complete WhatsApp assistant for your store.",
     seoTitle: "Growth Engine: WhatsApp Assistant for D2C Stores",
     keyword: "WhatsApp assistant for D2C stores",

@@ -6,10 +6,11 @@ import { SITE } from "./site";
  * `title` goes through the " · Flowwork" template unless `absoluteTitle` is set.
  */
 export const OG_IMAGE = {
-  url: "/og-image.png",
+  // Bump ?v= when the image changes, so WhatsApp and LinkedIn fetch the new one instead of a cached copy.
+  url: "/og-image.png?v=2",
   width: 1200,
   height: 630,
-  alt: "Flowwork: Orders confirmed. Questions answered. Nobody typed a word. WhatsApp automation for Indian D2C brands.",
+  alt: "Flowwork: Most shoppers leave. We win them back on WhatsApp. WhatsApp cart recovery for Indian D2C brands.",
 };
 
 export function pageMeta({

@@ -95,9 +95,9 @@ export default async function PackagePage({ params }: Props) {
             </h1>
             <p className="mt-4 flex items-center gap-3 text-[13px] font-medium tracking-[0.08em] text-dim uppercase">
               Package 0{pkg.tier} of 03
-              {pkg.popular && (
+              {pkg.startHere && (
                 <span className="rounded-full bg-lime px-2.5 py-0.5 text-[12px] font-semibold tracking-normal text-ink normal-case">
-                  Most popular
+                  Start here
                 </span>
               )}
             </p>

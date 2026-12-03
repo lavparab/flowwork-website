@@ -56,7 +56,7 @@ export const FAQ_GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Is there a guarantee?",
-        a: "Yes. If the sales we bring back are less than 3 times our monthly fee within 60 days, we refund your setup fee and keep working for free until they are.",
+        a: "Yes. For the first 60 days, our fee is a share of the sales we bring back. If those sales come to less than 3 times our fee, you pay nothing for those 60 days.",
       },
     ],
   },

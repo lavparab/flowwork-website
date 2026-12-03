@@ -40,6 +40,7 @@ export default function Footer() {
           <FooterCol title="Flowwork">
             <FooterLink href="/about">About</FooterLink>
             <FooterLink href="/how-it-works">How it works</FooterLink>
+            <FooterLink href="/lost-sales-calculator">Lost sales calculator</FooterLink>
             <FooterLink href="/rto-calculator">RTO calculator</FooterLink>
             <FooterLink href="/resources">Resources</FooterLink>
             <FooterLink href="/faq">FAQ</FooterLink>
